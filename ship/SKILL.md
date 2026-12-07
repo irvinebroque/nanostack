@@ -53,7 +53,7 @@ When `RUN_MODE == "report_only"`, `/ship` enters **Shipping report** mode and MU
 
 - `git commit`, `git push`, `git tag`, any other mutating git command.
 - `gh pr create`, `gh pr merge`, any other GitHub mutation.
-- Deploy commands (`fly deploy`, `vercel deploy`, `wrangler deploy`, etc.).
+- Deploy commands (`cf deploy`, `fly deploy`, `vercel deploy`, `wrangler deploy`, etc.).
 - Rollback commands.
 - `bin/init-project.sh --fix`, `bin/nano-doctor.sh --fix`, any other repair flag.
 - File writes outside `.nanostack/` (read-only inspection only). `save-artifact.sh ship` is skipped by default; treat artifact persistence as a future opt-in (`--save-report`).
@@ -326,7 +326,14 @@ Pendiente:
 - Never auto-open URLs or execute `open` commands. Show the path and let the user decide.
 
 **If Production (option 2):**
-Detect project type, recommend ONE provider (Next.js→Vercel, Node→Railway, Static→Cloudflare Pages, Python→Railway, Go→Fly.io). Walk through: account, connect repo, env vars, push. Mention domain (~$10/yr), SSL (automatic), monitoring (Sentry free + UptimeRobot free). Show monthly cost.
+Detect project type, recommend ONE provider (Next.js→Vercel, Node→Railway, Static→Cloudflare Workers, Python→Railway, Go→Fly.io). Walk through: account, connect repo, env vars, push. Mention domain (~$10/yr), SSL (automatic), monitoring (Sentry free + UptimeRobot free). Show monthly cost.
+
+For **Cloudflare Workers** (static sites and web apps via [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/)):
+- Install the [`cf` CLI](https://developers.cloudflare.com/cf/) (`npm install --global cf`, or run with `npx cf`).
+- Run `cf init .` (or `cf deploy` directly) to detect the framework or built static output directory and generate [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/), then preview locally with `cf dev` and deploy with `cf deploy`.
+- For prebuilt static output directories or static site generators, run the build first and deploy directly with `cf deploy ./dist` (or the project's output folder, such as `./public` or `.`). To deploy automatically on Git push, connect the repo in [Cloudflare Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/), which also auto-configures repos without a config file.
+- If the user deploys a Next.js app to Cloudflare Workers, use [`vinext`](https://vinext.dev/) (`cf init .` for Next.js 16+, or `npx vinext check` and `npx vinext init`; see [Next.js on Cloudflare Workers](https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/)).
+- If the project already deploys to Cloudflare Pages (or the user asks for Pages), keep the existing Cloudflare Pages Git integration and build settings.
 
 **If Done (option 3):** Skip to next features.
 

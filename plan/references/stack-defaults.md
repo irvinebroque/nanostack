@@ -36,7 +36,7 @@ Do NOT force these choices. If the user says "I want to use Firebase," use Fireb
 | Hosting | Vercel | `npx vercel` | Zero-config Next.js deploys, preview per PR | Railway (`railway`) if you need backend services alongside |
 | Payments | Stripe | `stripe` | Best CLI for testing webhooks and events locally | Lemon Squeezy for indie/global tax compliance |
 | Email | Resend | `npx resend` | React components as email templates, cleanest API | SES if sending millions and cost is priority |
-| File storage | Cloudflare R2 | `wrangler r2` | S3-compatible, zero egress fees | UploadThing for zero-config uploads |
+| File storage | Cloudflare R2 | `cf r2` | S3-compatible, zero egress fees | UploadThing for zero-config uploads |
 | AI/LLM | Vercel AI SDK | `npx ai` | Streaming UI in ~20 lines, supports 25+ providers | Direct Anthropic/OpenAI SDK for backend pipelines |
 | Real-time | Supabase Realtime | via `npx supabase` | Free if already on Supabase, WebSocket built in | PartyKit for collaborative/multiplayer features |
 | Background jobs | Trigger.dev | `npx trigger.dev` | No timeout limits, open source, self-hostable | Inngest (`npx inngest-cli`) for step-based retry |
