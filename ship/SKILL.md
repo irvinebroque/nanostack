@@ -330,8 +330,8 @@ Detect project type, recommend ONE provider (Next.js→Vercel, Node→Railway, S
 
 For **Cloudflare Workers** (static sites and web apps via [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/)):
 - Install the [`cf` CLI](https://developers.cloudflare.com/cf/) (`npm install --global cf@latest`, or run with `npx cf@latest`). Sign in locally with `cf auth login`.
-- In an unconfigured project, run `cf init .` to detect the framework or built static output directory and generate [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/), then preview locally with `cf dev` and deploy with `cf deploy`.
-- For prebuilt static output directories or static site generators, run the build first and deploy directly with `cf deploy ./dist` (or the project's output folder, such as `./public`). To deploy automatically on Git push, connect the repo in [Cloudflare Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/), which also auto-configures repos without a config file.
+- In an unconfigured project with a supported framework, run `cf init .` to detect the framework and generate [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/), then preview locally with `cf dev` and deploy with `cf deploy`.
+- For standalone static sites, use the site's build and local preview tools, then `cf deploy ./dist` or `cf previews deploy ./dist` for a Preview. Specify the built directory even after `cf init .`. To deploy automatically on Git push, connect the repo in [Cloudflare Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/), which also auto-configures repos without a config file.
 - If the user deploys a Next.js app to Cloudflare Workers, use [`vinext`](https://vinext.dev/) (`npx vinext check`, then `npx vinext init` and choose Cloudflare Workers; see [Next.js on Cloudflare Workers](https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/)).
 - If the project already deploys to Cloudflare Pages (or the user asks for Pages), keep the existing Cloudflare Pages Git integration and build settings.
 
